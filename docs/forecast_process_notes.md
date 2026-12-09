@@ -331,3 +331,14 @@ What the model learned, in words: (1) the 28-day average sets the level (mean28 
 - **Reading:** ranges are cautious because test weeks were easier (WAPE 3.74%) than validation (5.88%); small warehouses are tighter than ideal. Pooled chosen for simplicity and data volume.
 - **Chart (Quito, test):** almost all days inside the 80% band; misses at weekend peaks (for example around Jun 24).
 - **Next:** stocking rule (Milestone 4, step 2) with an agreed waste-versus-stockout cost ratio.
+
+## Step 9: Stocking rule (notebook 06, Milestone 4 step 2)
+- **Rule:** stock = forecast × validation ratio percentile at Cu ÷ (Cu + Co). Assumed Cu = 2, Co = 1 → 66.7th percentile → 1.033.
+- **6a:** 224 test rows, all with a same-weekday-last-week value.
+- **6b (test, 2×; waste % of stock / short % of demand / stockout days % / cost):** last week 4.31 / 3.44 / 45.98 / 185,775; plain forecast 2.10 / 1.63 / 43.75 / 88,710 (−52.3%); rule 4.28 / 0.67 / 24.11 / 95,715 (−48.5%).
+- **Why the rule cost more than the plain forecast on test:** the validation ratio spread was 0.078, the test spread 0.057. The test-optimal multiplier with hindsight was about 1.01 to 1.016.
+- **6c (sensitivity):** 0.5× 0.975 / 1.00 / 2.99 / 68.3; 1× 0.998 / 2.02 / 1.69 / 44.6; 2× 1.033 / 4.28 / 0.67 / 24.1; 4× 1.064 / 6.70 / 0.23 / 12.5; 8× 1.092 / 8.92 / 0.10 / 4.5 (multiplier / waste % / short % / stockout days %).
+- **6d (2×, by warehouse; waste / short / stockout days):** Cuenca 4.75 / 0.85 / 25.0; Guayaquil 3.62 / 1.29 / 28.6; Quito 4.39 / 0.27 / 16.1; Santo Domingo 5.13 / 1.28 / 26.8.
+- **Chart:** the trade-off curve bends; each doubling of the stockout cost about halves the stockout days and adds 2 to 2.5 points of waste.
+- **Milestone 4 conclusion:** a working stocking rule with an explicit, adjustable cost assumption and a trade-off curve. Limits: assumed costs, sales are not demand, one-day shelf life, pooled buffer, mid-year test window. Next: Milestone 5, the Streamlit app.
+

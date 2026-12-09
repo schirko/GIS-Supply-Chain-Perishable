@@ -98,3 +98,13 @@ What was chosen, what was rejected, and why. Newest entries at the bottom. Each 
 - **Rule:** the runbook is updated in the same commit as any change it describes (its section 7 lists the triggers), and a test restore is done at least once per milestone.
 - **Public repo:** the runbook names secrets and servers but never holds their values.
 
+## 15. Stocking rule: newsvendor multiplier on the forecast (Milestone 4, step 2, 2026-11-28)
+- **Chosen:** stock = forecast × the validation ratio percentile at the critical ratio Cu ÷ (Cu + Co). With a stockout costing 2× a wasted unit (assumed; the data has no prices), that is the 66.7th percentile, a multiplier of **1.033**. Multipliers for 0.5×, 1×, 2×, 4× and 8× are saved in `data/processed/stocking_multipliers.csv` for the app.
+- **Compared on the 224 test rows, at 2×:** same weekday last week: waste 4.31%, units short 3.44%, stockout days 46.0%, cost 185,775. Plain forecast: 2.10% / 1.63% / 43.8% / 88,710 (−52%). The rule: 4.28% / 0.67% / 24.1% / 95,715 (−48%).
+- **Honest result:** on these test weeks the rule cost about 8% more than the plain forecast. The buffer was learned from validation, where errors were larger (ratio spread 0.078 against 0.057 on test). With hindsight, the cheapest test buffer was about 1 to 2%. We keep the rule because it sizes protection to the errors known when deciding, and we do not tune it to the test.
+- **Sensitivity (cost ratio → multiplier, waste %, stockout days %):** 0.5 → 0.975, 1.00, 68.3; 1 → 0.998, 2.02, 44.6; 2 → 1.033, 4.28, 24.1; 4 → 1.064, 6.70, 12.5; 8 → 1.092, 8.92, 4.5.
+- **By warehouse (2×, stockout days):** Quito 16.1%, Cuenca 25.0%, Santo Domingo 26.8%, Guayaquil 28.6%. The pooled buffer is generous for Quito and tight for the others.
+- **Rejected for now:** per-warehouse buffers (only 56 validation days each) and retuning on the test days.
+- **Possible improvement:** a buffer learned from a rolling window of recent errors.
+- **Milestone 4 complete.** Next: Milestone 5, the Streamlit app.
+

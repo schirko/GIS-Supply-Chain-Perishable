@@ -44,7 +44,7 @@ docs/        project documentation
 1. Data audit and dataset decision (complete)
 2. GIS foundation: warehouse service areas (complete)
 3. Demand aggregation and forecast (complete)
-4. Inventory optimization
+4. Inventory optimization (complete)
 5. Streamlit app
 6. Deploy and write-up
 
@@ -57,7 +57,8 @@ docs/        project documentation
 - **First product family:** BREAD/BAKERY, using 2015 onward. It is the steadiest and cleanest of the seven reliable families, has a strong weekly pattern (Sunday 34% above average, Thursday 20% below) and goes stale quickly. DAIRY and POULTRY roughly doubled in one week in November 2013 (a likely recording change), and BREAD/BAKERY itself rises about 25 to 30% in mid-2014, which is why we start in 2015.
 - **Forecast:** BREAD/BAKERY demand per warehouse, one day ahead, tested on the last 8 weeks of the data, which no model saw while it was built. The best simple rule (median of the last 8 same weekdays) misses by 6.9% of sales; a gradient boosting model misses by 3.7%, about 46% less. The model wins in all four warehouses and on every weekday; 46% is the test-window figure and about 31% the validation figure. Both are one-day-ahead scores on a mid-year window (no year-end), so they are not a promise for December. See `docs/forecast_process_notes.md` for every option tried.
 - **Forecast range (Milestone 4, step 1, done):** an 80% range from the past errors held 90.6% of the 56 test days (90% range: 96.9%). Details: `notebooks/05_forecast_ranges.ipynb`.
-- **Next:** the stocking rule, which weighs the cost of waste against the cost of stockouts using that range. It needs an assumed cost ratio because the data has no prices.
+- **Stocking rule (Milestone 4, done):** stock = forecast × 1.033 when a stockout costs twice a wasted unit (an assumption; the data has no prices). On the test weeks it cut days with a stockout from 44% to 24% for 2.2 more points of waste, at 48% less cost than restocking last week's sales. It cost about 8% more than stocking the plain forecast, because those weeks were easier to forecast than the weeks the buffer was learned from. See `notebooks/06_stocking_rule.ipynb`.
+- **Next:** Milestone 5, a Streamlit app where the user sets the cost of a stockout and sees the stock per warehouse, the trade-off curve and the service-area map.
 
 ## Setup
 

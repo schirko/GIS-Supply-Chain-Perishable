@@ -1,6 +1,6 @@
 # Disaster recovery: rebuild this project from scratch
 
-**Last updated:** 2026-11-28 (Milestone 4, step 2 in progress)
+**Last updated:** 2026-11-28 (Milestone 4 complete)
 **Last test restore:** not yet done (see "Prove it works" at the end)
 
 This is the runbook for recreating the Perishable Inventory Optimizer from nothing: the local project folder, the Python environment, the data, every result, the public project page, and later the Streamlit app on the VPS. Follow the sections in order. Each step says what "done" looks like, so you can tell whether it worked.
@@ -125,7 +125,7 @@ Open each notebook in PyCharm, choose Run All, and save (Ctrl+S). Each one reads
 | 03 | Rows in the daily table / closed or not-yet-open store-days excluded / share of units (Quito, Guayaquil, Cuenca, Santo Domingo) | 60,624 / 7,330 / 64.5%, 20.3%, 9.7%, 5.5% |
 | 04 | Bread rows / train, validation, test days / test WAPE (seasonal naive, median of 8, model) | 3,815 / 844, 56, 56 / 7.80%, 6.92%, 3.74% |
 | 05 | 10th and 90th percentile ratio / share of test days inside the 80% range | 0.899 and 1.095 / 90.6% |
-| 06 | Stock multiplier at a 2× cost ratio | 1.033 |
+| 06 | Stock multiplier at a 2× cost ratio / stockout days on test (plain forecast, rule) | 1.033 / 43.75%, 24.11% |
 
 ### 3.6 Rebuild and publish the project page
 
