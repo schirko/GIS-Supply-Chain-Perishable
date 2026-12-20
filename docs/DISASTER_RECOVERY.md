@@ -33,6 +33,7 @@ This is the runbook for recreating the Perishable Inventory Optimizer from nothi
 | Natural Earth province boundaries (`data/external/`) | Project folder (git-ignored) | Your local backups | Restore, or download (step 3.3) |
 | `data/raw/perishable food supply chain.xlsx` | Project folder (git-ignored) | Your local backups only | Restore only (source unknown, not used by any notebook) |
 | Generated results (`data/processed/*.csv`) | Project folder (git-ignored) | Your local backups | Rerun the notebooks (step 3.5) |
+| Public milestone list (`docs/Site-Milestones.md`) | GitHub | GitHub + your local backups | Clone; the page build reads it |
 | Settings (`.env`) | Project folder (git-ignored) | Nothing; it is recreated | Copy `.env.example` (step 3.4) |
 | Project plan (Claude doc) | claude.ai artifact `15319a10-a679-4c1f-b9b9-c40583dd09da` | A Markdown copy in `docs/project_plan.md` | Read the copy; re-export after each milestone (section 7) |
 | Public project page | `Schirko/scott/gis-supply-chain/perishable/` in the Schirko repo | Schirko repo on GitHub | Rebuild and publish (step 3.6) |
@@ -194,6 +195,7 @@ Update this file in the same commit as any of these changes:
 - A new notebook, or a new file in `data/processed/` → add it to the table in 3.5, with its check number.
 - A new package → regenerate the lock file (`pip freeze > requirements-lock.txt`).
 - A new downloaded data file → add its checksum to `data/CHECKSUMS.txt` and its steps to that folder's README.
+- A milestone starts or finishes → update `docs/Site-Milestones.md` (status and done date), then rebuild the page.
 - A new setting in `.env.example` → explain it in 3.4.
 - Any deployment change (Coolify settings, domain, environment variable names) → section 5.
 - A milestone completed → export the plan doc again to `docs/project_plan.md`, and update "Last updated" at the top.
@@ -207,4 +209,5 @@ At least once per milestone, and before sharing the project with an employer, do
 
 | Date | Change |
 |---|---|
+| 2026-12-19 | Project page gains a milestone line, `milestones.html` and `notebooks/index.html`, built from `docs/Site-Milestones.md`. |
 | 2026-11-28 | First version: inventory, full rebuild steps, checksums (`data/CHECKSUMS.txt`, `python -m src.verify_data`), check numbers for notebooks 01 to 06, VPS section reserved for Milestone 6. |

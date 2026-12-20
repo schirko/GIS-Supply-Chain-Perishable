@@ -10,7 +10,9 @@ What it does
          tagged "in progress" on the front page.
        - A notebook with an error output or with code cells never run is NOT published (a warning is printed).
   4. Turns the project docs (decision log, forecast process notes) into pages.
-  5. Adds a "<- Perishable Inventory Optimizer" back bar and a noindex meta tag to every page.
+  5. Builds milestones.html and the "Milestone N of M" line from docs/Site-Milestones.md.
+  6. Builds notebooks/index.html (every published notebook with a one-line description).
+  7. Adds the shared portfolio back bar, the portfolio favicons and a noindex meta tag to every page.
 
 Where it writes: SITE_DIR from .env (the portfolio folder, e.g.
 B:\\Development\\Python\\Schirko\\scott\\gis-supply-chain\\perishable). Without it, the git-ignored site/ folder.
@@ -33,7 +35,7 @@ GITHUB = "https://github.com/schirko/gis-supply-chain-perishable"
 PROJECT_NAME = "Perishable Inventory Optimizer"
 PLOTLY_JS = "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"
 PLACEHOLDER = "Fill in together"
-GENERATED = ["index.html", "images", "notebooks", "docs", "figures"]  # only these are cleaned before a build
+GENERATED = ["index.html", "milestones.html", "images", "notebooks", "docs", "figures"]  # only these are cleaned before a build
 
 DOCS = [  # (source file, output page, link text)
     ("docs/decision_log.md", "DECISIONS", "Every decision and why"),
@@ -45,7 +47,10 @@ BLURBS = {
     "02": "Locating every store city, checking it against its province, and drawing the maps.",
     "03": "Assigning stores to four warehouse regions and choosing the first product family.",
     "04": "Splitting by time, setting baselines, and forecasting bread and bakery with gradient boosting.",
+    "05": "Turning each forecast into a range, from the model's past errors, and checking how often sales land inside.",
+    "06": "The stocking rule: how much to send when a stockout costs more than a wasted unit, and the trade-off curve.",
 }
+BASE = "/scott/gis-supply-chain/perishable/"  # absolute paths, as the portfolio requires
 
 
 # ---------------------------------------------------------------- setup
@@ -65,14 +70,18 @@ def site_dir() -> Path:
     return Path(raw) if raw else ROOT / "site"
 
 
-BACKBAR_LINK = '<link rel="stylesheet" href="/scott/backbar.css">'
+BACKBAR_LINK = ('<link rel="stylesheet" href="/scott/backbar.css">'
+                '<link rel="icon" href="/scott/favicon.ico" sizes="32x32">'
+                '<link rel="icon" type="image/png" sizes="16x16" href="/scott/favicon-16.png">'
+                '<link rel="icon" type="image/png" sizes="32x32" href="/scott/favicon-32.png">'
+                '<link rel="apple-touch-icon" href="/scott/apple-touch-icon.png">')
 BACKBAR = """<div class="sx-backbar">
   <a class="sx-back" href="/scott/">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
     Portfolio
   </a>
   <span class="sx-crumb">Perishable Inventory Optimizer</span>
-  <span class="sx-links"><a href="/scott/gis-supply-chain/perishable/">Project page</a><a href="/scott/gis-supply-chain/perishable/#notebooks">Notebooks</a><a href="/scott/gis-supply-chain/perishable/docs/DECISIONS.html">Docs</a></span>
+  <span class="sx-links"><a href="/scott/gis-supply-chain/perishable/">Project page</a><a href="/scott/gis-supply-chain/perishable/milestones.html">Milestones</a><a href="/scott/gis-supply-chain/perishable/notebooks/">Notebooks</a><a href="/scott/gis-supply-chain/perishable/docs/DECISIONS.html">Docs</a></span>
 </div>"""
 # The portfolio owns /scott/backbar.css and the .sx- classes: link to it, do not copy or restyle it.
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
@@ -80,7 +89,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 
 def decorate(page: str, depth: int, banner: str = "") -> str:
     """Add noindex, the shared portfolio back-bar stylesheet and the back bar. (depth is kept for callers; the bar uses absolute /scott/ paths.)"""
-    head_add = (NOINDEX if 'name="robots"' not in page else "") + BACKBAR_LINK
+    head_add = (NOINDEX if 'name="robots"' not in page else "") + (BACKBAR_LINK if "/scott/backbar.css" not in page else "")
     page = re.sub(r"<head[^>]*>", lambda m: m.group(0) + head_add, page, count=1, flags=re.I)
     return re.sub(r"<body[^>]*>", lambda m: m.group(0) + BACKBAR + banner, page, count=1, flags=re.I)
 
@@ -138,7 +147,7 @@ def nb_title(nb) -> str:
         if c.cell_type == "markdown":
             m = re.match(r"\s*#\s+(.*)", c.source)
             if m:
-                return re.sub(r"^Notebook\s*\d+\s*:\s*", "", m.group(1)).strip()
+                return re.sub(r"^(Notebook\s*\d+\s*:|\d+\s*[–-])\s*", "", m.group(1)).strip()
     return "Notebook"
 
 
@@ -264,6 +273,66 @@ def export_figures(out: Path) -> list[tuple[str, str]]:
     return links
 
 
+# ---------------------------------------------------------------- milestones and notebook index
+def simple_page(title: str, body: str) -> str:
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>'
+            f'<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">'
+            f'<style>{DOC_CSS}</style></head><body><main>{body}</main></body></html>')
+
+
+def read_milestones() -> tuple[list[dict], str, str]:
+    """Rows of the table in docs/Site-Milestones.md, plus its Updated date and Summary."""
+    text = (ROOT / "docs" / "Site-Milestones.md").read_text(encoding="utf8")
+    rows = []
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.lstrip().startswith("|") and len(cells) >= 4 and re.match(r"^M\d+$", cells[0]):
+            rows.append({"num": int(cells[0][1:]), "name": cells[1], "status": cells[2],
+                         "done": "" if cells[3] in ("-", "") else cells[3]})
+    updated = re.search(r"\*\*Updated:\*\*\s*(.+)", text)
+    summary = re.search(r"\*\*Summary:\*\*\s*(.+)", text)
+    if not rows:
+        raise SystemExit("docs/Site-Milestones.md has no milestone table rows (| M1 | ... |).")
+    return rows, (updated.group(1).strip() if updated else ""), (summary.group(1).strip() if summary else "")
+
+
+def milestone_line(rows: list[dict]) -> str:
+    current = next((r for r in rows if r["status"].lower() != "done"), None)
+    if current is None:
+        return f"All {len(rows)} milestones complete"
+    return f'Milestone {current["num"]} of {len(rows)} · {current["name"]}'
+
+
+def export_milestones(out: Path, rows: list[dict], updated: str, summary: str) -> None:
+    trs = "\n".join(
+        f'<tr><td>{r["num"]}</td><td>{html.escape(r["name"])}</td><td>{html.escape(r["status"])}</td>'
+        f'<td>{html.escape(r["done"]) or "–"}</td></tr>' for r in rows)
+    body = (f"<h1>Milestones</h1><p><b>{html.escape(milestone_line(rows))}.</b> {html.escape(summary)}</p>"
+            f"<p>The project runs on a written plan of milestones. Each one is finished and documented "
+            f"before the next starts.</p>"
+            f"<table><thead><tr><th>#</th><th>Milestone</th><th>Status</th><th>Done</th></tr></thead>"
+            f"<tbody>{trs}</tbody></table>"
+            f'<p>Updated {html.escape(updated)}. The work behind each finished milestone is in the '
+            f'<a href="{BASE}notebooks/">notebooks</a>, and the reasons for each choice are in the '
+            f'<a href="{BASE}docs/DECISIONS.html">decision log</a>. <a href="{BASE}">Back to the project page</a>.</p>')
+    (out / "milestones.html").write_text(decorate(simple_page(f"Milestones · {PROJECT_NAME}", body), 0), encoding="utf8")
+    print("  milestones.html")
+
+
+def export_notebook_index(out: Path, items: list[dict]) -> None:
+    lis = "\n".join(
+        f'<li><a href="{BASE}notebooks/{i["file"]}.html">{i["num"]} · {html.escape(i["title"])}</a>'
+        f'{" <em>(in progress)</em>" if i["status"] == "in_progress" else ""}<br>{html.escape(i["blurb"])}</li>'
+        for i in items)
+    body = (f"<h1>Notebooks</h1><p>The data work for the {PROJECT_NAME}, in order. Each notebook says what it is "
+            f"looking for, shows the code and its result, then how to read it and what it means.</p>"
+            f"<ol style='list-style:none;padding:0'>{lis}</ol>"
+            f'<p><a href="{BASE}">Back to the project page</a> · <a href="{BASE}milestones.html">Milestones</a></p>')
+    (out / "notebooks" / "index.html").write_text(decorate(simple_page(f"Notebooks · {PROJECT_NAME}", body), 1), encoding="utf8")
+    print("  notebooks/index.html")
+
+
 # ---------------------------------------------------------------- main
 def main() -> int:
     import pandas as pd
@@ -292,8 +361,14 @@ def main() -> int:
         return 1
     df = pd.read_csv(csv)
 
+    rows, updated, summary = read_milestones()
     draw_charts(out, facts, df)
     items = export_notebooks(out)
+    for i in items:
+        if not i["blurb"]:
+            print(f"  WARNING: notebook {i['num']} has no one-line description in BLURBS")
+    export_notebook_index(out, items)
+    export_milestones(out, rows, updated, summary)
     done = {i["file"] for i in items}
     doc_links = export_docs(out, done) + export_figures(out)
 
@@ -307,6 +382,9 @@ def main() -> int:
     stores = facts["stores_by_warehouse"]
     values = {
         "status_line": facts["status_line"],
+        "milestone_line": html.escape(milestone_line(rows)),
+        "head_links": BACKBAR_LINK,
+        "backbar": BACKBAR,
         "stores_total": sum(stores.values()),
         "warehouse_count": len(stores),
         "warehouse_list": ", ".join(f"{k} ({v})" for k, v in stores.items()),

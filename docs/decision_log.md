@@ -108,3 +108,9 @@ What was chosen, what was rejected, and why. Newest entries at the bottom. Each 
 - **Possible improvement:** a buffer learned from a rolling window of recent errors.
 - **Milestone 4 complete.** Next: Milestone 5, the Streamlit app.
 
+## 16. Project page shows milestone progress and a notebook index (2026-12-19)
+- **Asked by the portfolio project:** the portfolio now tells employers that every project runs on a written plan of milestones with the data work in notebooks, so each project page shows both.
+- **Chosen:** \`docs/Site-Milestones.md\` holds the public milestone table (number, name, status, done date, no internal detail). The build reads it: the first milestone not "Done" becomes the line "Milestone N of M · name" near the top of the page, linked to a generated \`milestones.html\`. The build also writes \`notebooks/index.html\`, listing each published notebook with a one-line description, and the back bar links to both. The \`#notebooks\` section on the front page stays.
+- **Also fixed while there:** every generated page now carries the portfolio favicons (newer portfolio rule), all portfolio links are absolute (\`/scott/...\`), descriptions were added for notebooks 05 and 06, and the front page's "How it was done" and limits now cover the forecast ranges and stocking rule.
+- **Rule:** update \`docs/Site-Milestones.md\` whenever a milestone starts or finishes, then rebuild the page.
+

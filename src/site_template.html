@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/scott/backbar.css">
+${head_links}
 <title>Perishable Inventory Optimizer</title>
 <meta name="description" content="How much perishable stock should each regional warehouse hold? A bread and bakery demand forecast for Ecuador's Favorita grocery stores, built step by step in notebooks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,8 @@ h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(34px, 6vw, 56px); l
 h2 { font-family: Fraunces, Georgia, serif; font-size: 28px; margin: 56px 0 12px; }
 .lede { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0; }
 .status { display: inline-block; margin-top: 18px; padding: 6px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 14.5px; font-weight: 500; }
+.milestone { display: block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.milestone:hover { text-decoration: underline; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
        background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
@@ -69,18 +71,12 @@ footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--lin
 </style>
 </head>
 <body>
-<div class="sx-backbar">
-  <a class="sx-back" href="/scott/">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-    Portfolio
-  </a>
-  <span class="sx-crumb">Perishable Inventory Optimizer</span>
-  <span class="sx-links"><a href="/scott/gis-supply-chain/perishable/">Project page</a><a href="/scott/gis-supply-chain/perishable/#notebooks">Notebooks</a><a href="/scott/gis-supply-chain/perishable/docs/DECISIONS.html">Docs</a></span>
-</div>
+${backbar}
 <div class="wrap">
 
 <header>
   <div class="kicker">Data science project · GIS and supply chain · Ecuador grocery data, 2015 to 2017</div>
+  <a class="milestone" href="/scott/gis-supply-chain/perishable/milestones.html">${milestone_line} →</a>
   <h1>How much perishable stock should each warehouse hold?</h1>
   <p class="lede">A stocking model for perishable groceries. Too little stock means empty shelves; too much means waste.
   The first product built is bread and bakery:
@@ -89,7 +85,7 @@ footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--lin
   <div class="status">${status_line}</div>
   <div class="links">
     <a class="btn primary" href="#findings">Key findings</a>
-    <a class="btn" href="#notebooks">Read the analysis</a>
+    <a class="btn" href="/scott/gis-supply-chain/perishable/notebooks/">Read the analysis</a>
     <a class="btn" href="https://github.com/schirko/gis-supply-chain-perishable">View code on GitHub</a>
   </div>
 </header>
@@ -129,13 +125,15 @@ footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--lin
   <li><b>Put the stores on a map.</b> Looked up each store city, checked every point against its province, fixed the ones that were wrong, and grouped stores into four assumed warehouse regions.</li>
   <li><b>Chose the first product family.</b> Compared the perishable families by how often a warehouse sells nothing, and picked bread and bakery to build first.</li>
   <li><b>Forecast it.</b> Split the history by time (never shuffled), set simple baselines first, tried a linear model and two gradient boosting versions, picked the winner on validation, and scored the test period one time.</li>
+  <li><b>Turned each forecast into a range.</b> Used the model's misses on days it had not trained on to build 50%, 80% and 90% ranges, then checked how often real sales landed inside.</li>
+  <li><b>Set a stocking rule.</b> Stocked a little above the forecast, by an amount set by how much worse a stockout is than a wasted unit (an assumption, since the data has no prices), and showed the waste-against-stockout trade-off.</li>
 </ol>
 <p class="note"><b>Limits.</b> The warehouse sites are assumed, not Favorita's real network. Sales are not true demand, because a sold-out shelf hides what customers wanted.
 Forecasts are one day ahead and use actual sales from the previous days. The test weeks do not include Mother's Day or May 1 (the two hardest days to forecast in validation) or the year-end season.
-Only bread and bakery is covered so far; the other perishable families are not yet forecast. No forecast ranges yet. The stocking recommendation and the interactive app are the next milestones.</p>
+Only bread and bakery is covered so far; the other perishable families are not yet forecast. The stocking rule's cost ratio is assumed. The interactive app is the next milestone.</p>
 
 <h2 id="notebooks">The analysis, step by step</h2>
-<p class="note">Each notebook explains what it is looking for, shows the code and its result, then how to read it and what it means.</p>
+<p class="note"><a href="/scott/gis-supply-chain/perishable/notebooks/">All notebooks on one page</a>. Each notebook explains what it is looking for, shows the code and its result, then how to read it and what it means.</p>
 <ul class="nbs">
 ${notebook_items}
 </ul>
@@ -147,7 +145,7 @@ ${notebook_items}
 <em>Store Sales – Time Series Forecasting</em> dataset (Corporación Favorita); it is not redistributed here.</p>
 
 <footer>
-  <a href="../../">Scott Schirkofsky</a> · Page built ${built_on}
+  <a href="/scott/">Scott Schirkofsky</a> · Page built ${built_on}
 </footer>
 
 </div>
