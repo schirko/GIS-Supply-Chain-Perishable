@@ -23,8 +23,7 @@ Started 2026-12-21 from the milestones, the plan doc's open items and the "Limit
 | E11 | Enhancement | Per-warehouse forecast ranges once more history is available (the pooled range is tight for Santo Domingo and Cuenca; entry 13). | P4 |
 | E12 | Enhancement | Second product family (MEATS, the runner-up in entry 9). | P4 |
 | E13 | Bug | Cosmetic: the "validation" and "test" labels overlap on the notebook 04 split chart (cell 4c) and the front-page demand chart. | P3 |
-| E14 | Task | Owner: confirm which version of the shared Claude instructions this project follows, so `**Instructions:** N` can be added to Site-Milestones.md (the Claude project has no instructions set). | P2 |
-| E15 | Task | Docs standard 11, partial adoption: what's left is E14 (Instructions line) and E04 (a restore test, which the Fallback and Disaster-Recovery documents depend on). Close when both are done and drop "(partial, see E15)" from Site-Milestones.md. | P2 |
+| E15 | Task | Docs standard 11, partial adoption: what's left is E04 (a restore test, which the Fallback and Disaster-Recovery documents depend on). Close when it is done and drop "(partial, see E15)" from Site-Milestones.md. | P2 |
 | E16 | Docs | Desk: standard rule 4 and the "Not found" list, match `DISASTER_RECOVERY.md` (underscore) as Disaster-Recovery.md, because older projects used underscores and the Desk currently only ignores case. | P3 |
 | E17 | Docs | Desk: standard 3.7 and 3.8, allow one document to cover both the local rebuild and the outside services when a project has no server yet, because here DISASTER_RECOVERY.md already holds the full local rebuild and Fallback-Guide.md now mostly points to it. | P3 |
 | E18 | Docs | Desk: standard 3.4, say how a project that publishes its milestone table on a public page should treat the "Target date" column (blank or "—" everywhere is allowed?), because this project has no target dates and shows the table to employers. | P4 |
@@ -43,4 +42,5 @@ Started 2026-12-21 from the milestones, the plan doc's open items and the "Limit
 | C08 | Feature | Milestone 4, step 2: stocking rule (notebook 06). Milestone 4 complete. | P1 | 2026-11-28 |
 | C09 | Feature | Project page status changed to Live (status line; card badge passed to the portfolio project). | P3 | 2026-12-08 |
 | C10 | Feature | Project page: milestone progress line, milestones page and notebook index (decision log entry 16). | P2 | 2026-12-19 |
+| E14 | Task | Owner: confirm which version of the shared Claude instructions this project follows, so `**Instructions:** N` can be added to Site-Milestones.md. Answered: the Claude project now has Instructions version 11. | P2 | 2026-12-21 |
 | C11 | Docs | Docs standard 11: Project Brief, Development Guide, this task list, Security, Fallback Guide, Training Guide, Learning Guide and Case Study written. | P2 | 2026-12-21 |

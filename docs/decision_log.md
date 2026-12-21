@@ -119,5 +119,5 @@ What was chosen, what was rejected, and why. Newest entries at the bottom. Each 
 - **Written:** `Project-Brief.md`, `Beginning-End-Development-Guide.md` (Overview, Tech stack, a Decisions table summarizing entries 1 to 17, Steps, Change log), `Enhancements-and-Bugs.md` (the task list, P1 to P4), `Security.md`, `Fallback-Guide.md`, `Training-Guide.md`, `Learning-Guide.md` (with "Rules for working on this project") and `Case-Study.md`. Charts for the documents are drawn by `src/make_doc_charts.py` into `docs/images/`.
 - **Kept as they are:** this decision log, `forecast_process_notes.md` and `DISASTER_RECOVERY.md` (the project's Disaster-Recovery document under its original name). The Development Guide links to them rather than copying them.
 - **Site-Milestones.md:** gains the Status line, the Docs standard line (11, partial until task E15 closes) and a Target date column; the page build now reads the table's columns by name.
-- **Not yet:** the Instructions line (Owner: E14) and a first restore test (E04).
+- **Not yet:** a first restore test (E04). The Instructions line was added the same day, once the Claude project's instructions (version 11) were set; E14 closed.
 

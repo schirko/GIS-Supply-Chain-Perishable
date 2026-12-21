@@ -96,6 +96,7 @@ Each milestone's work, what was built and how it was checked. The full detail of
 | 2026-11-28 | Notebook 06 (stocking rule); Milestone 4 complete | Owner's saved outputs matched an independent run |
 | 2026-12-08 | Project page status changed to Live | Page rebuilt and pushed |
 | 2026-12-19 | Milestone line, `milestones.html`, `notebooks/index.html`, favicons, absolute links | Test build checked for back bar, favicons, milestone line and `id="notebooks"` |
+| 2026-12-21 | Adopted shared Claude instructions version 11 (`**Instructions:** 11` in Site-Milestones.md; E14 closed) | Instructions read from the Claude project; Site-Milestones format checked against them |
 | 2026-12-21 | Adopted Project Documents Standard 11 (Project): Project-Brief, this guide, Enhancements-and-Bugs, Security, Fallback-Guide, Training-Guide, Learning-Guide, Case-Study; `src/make_doc_charts.py`; Site-Milestones gains Status, Docs standard and Target date; the owner's name replaced by "the owner" in DISASTER_RECOVERY.md | Test page build with the new milestone table; chart numbers matched decision log entries 10 and 15 |
 
 ## Sections added beyond the standard
