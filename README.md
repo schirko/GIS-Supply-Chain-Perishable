@@ -10,6 +10,8 @@ glossary) is kept in the Claude doc "Perishable Inventory Optimizer: Project
 Plan":
 https://claude.ai/code/artifact/15319a10-a679-4c1f-b9b9-c40583dd09da
 
+The full project record is `docs/Beginning-End-Development-Guide.md`, which links to every other document (brief, task list, decisions, recovery, training and the case study).
+
 Public project page: https://schirko.com/scott/gis-supply-chain/perishable/
 (built from this repository, see "Build the project page" below).
 

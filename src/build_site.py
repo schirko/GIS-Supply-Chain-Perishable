@@ -284,12 +284,18 @@ def simple_page(title: str, body: str) -> str:
 def read_milestones() -> tuple[list[dict], str, str]:
     """Rows of the table in docs/Site-Milestones.md, plus its Updated date and Summary."""
     text = (ROOT / "docs" / "Site-Milestones.md").read_text(encoding="utf8")
-    rows = []
+    rows, header = [], None
     for line in text.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.lstrip().startswith("|") and len(cells) >= 4 and re.match(r"^M\d+$", cells[0]):
-            rows.append({"num": int(cells[0][1:]), "name": cells[1], "status": cells[2],
-                         "done": "" if cells[3] in ("-", "") else cells[3]})
+        if cells and cells[0] == "#":
+            header = [c.lower() for c in cells]
+        elif header and re.match(r"^M\d+$", cells[0]) and len(cells) == len(header):
+            row = dict(zip(header, cells))
+            done = row.get("done date", "")
+            rows.append({"num": int(cells[0][1:]), "name": row.get("milestone", ""), "status": row.get("status", ""),
+                         "done": "" if done in ("-", "—", "") else done})
     updated = re.search(r"\*\*Updated:\*\*\s*(.+)", text)
     summary = re.search(r"\*\*Summary:\*\*\s*(.+)", text)
     if not rows:

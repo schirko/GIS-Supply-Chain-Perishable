@@ -153,7 +153,7 @@ git push
 
 These rules live in the Claude project's instructions and memory. If those are lost, give a new session this section:
 
-- Primary Claude does the thinking. Use helper agents only when Scott says so.
+- Primary Claude does the thinking. Use helper agents only when the owner says so.
 - Every analysis step is documented in the notebook as code → result → explanation, under the headings "What we are looking for", "How we got here (the process)", "How to read it", "What it means", "What's next and why", and "Assumptions and limits". Explanations are written after the results are read together.
 - Never use the Kaggle competition's own test file. The test set is the last 56 days of `train.csv`.
 - Give git and Python commands as one or two PowerShell blocks, with the venv activated on the first line. Give notebook steps for PyCharm.
@@ -209,5 +209,6 @@ At least once per milestone, and before sharing the project with an employer, do
 
 | Date | Change |
 |---|---|
+| 2026-12-21 | The owner's name replaced by "the owner" (Docs standard rule 13). Related documents now exist: Fallback-Guide.md (local rebuild, short version), Security.md, Training-Guide.md. |
 | 2026-12-19 | Project page gains a milestone line, `milestones.html` and `notebooks/index.html`, built from `docs/Site-Milestones.md`. |
 | 2026-11-28 | First version: inventory, full rebuild steps, checksums (`data/CHECKSUMS.txt`, `python -m src.verify_data`), check numbers for notebooks 01 to 06, VPS section reserved for Milestone 6. |
