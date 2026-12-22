@@ -27,6 +27,15 @@ Started 2026-12-21 from the milestones, the plan doc's open items and the "Limit
 | E16 | Docs | Desk: standard rule 4 and the "Not found" list, match `DISASTER_RECOVERY.md` (underscore) as Disaster-Recovery.md, because older projects used underscores and the Desk currently only ignores case. | P3 |
 | E17 | Docs | Desk: standard 3.7 and 3.8, allow one document to cover both the local rebuild and the outside services when a project has no server yet, because here DISASTER_RECOVERY.md already holds the full local rebuild and Fallback-Guide.md now mostly points to it. | P3 |
 | E18 | Docs | Desk: standard 3.4, say how a project that publishes its milestone table on a public page should treat the "Target date" column (blank or "—" everywhere is allowed?), because this project has no target dates and shows the table to employers. | P4 |
+| E19 | Task | Security S24: the generated pages load some outside scripts that aren't pinned or don't carry Subresource Integrity. Self-host them with the page, or pin each one and add `integrity=` (the build sets them); check the notebooks still draw their charts. A strict Content Security Policy would also need the notebook exports' inline scripts moved out (S11). | P2 |
+| E20 | Task | Owner: security S35, run a secret scanner (for example gitleaks) over the repo's full git history from the PC and record the date and result in Security.md. Claude's workspace couldn't install the scanner. | P1 |
+| E21 | Task | Security S20 and S21: do the first monthly package update (raise the pins, rerun notebooks 04 to 06, compare the check numbers, regenerate `requirements-lock.txt`), run `pip-audit` again, and raise the image library flagged on 2026-12-22 as soon as a fixed version exists. | P2 |
+| E22 | Task | Owner: security S46, confirm in the GitHub repo's Settings → Security that secret scanning, push protection and Dependabot alerts are on; record the date. | P2 |
+| E23 | Task | Owner: security S53, with a notebook running in PyCharm, check the Jupyter port listens on 127.0.0.1 only (`netstat -ano`), and record the date. | P3 |
+| E24 | Task | Security S40: ask the portfolio project whether schirko.com's privacy notice lists the outside services the project page makes browsers contact (Google Fonts, cdnjs / Cloudflare, cdn.plot.ly). Self-hosting them (E19) would remove most of them. | P3 |
+| E25 | Task | Security S36: before the app goes live (Milestone 6), run an OWASP ZAP baseline scan of the project pages and the app, and re-do the security checklist for the app (sign-in, input, server and AI rows may change). | P2 |
+| E26 | Docs | Desk: security checklist "Shared items", add a "Shared (portfolio)" case for a project whose pages are served by another project's site, because this project's transport, header, DNS and monitoring items (S1 to S3, S16, S22 to S23, S25 to S26, S28, S30, S32, S48) are set by the portfolio, not by the company server or a suite core. | P3 |
+| E27 | Docs | Desk: security checklist "How to check from here", add the secret-scan command (S35) to the PowerShell checks run from the owner's PC, because Claude's cloud workspace may not be allowed to download a scanner. | P3 |
 
 ## Closed
 
@@ -44,3 +53,4 @@ Started 2026-12-21 from the milestones, the plan doc's open items and the "Limit
 | C10 | Feature | Project page: milestone progress line, milestones page and notebook index (decision log entry 16). | P2 | 2026-12-19 |
 | E14 | Task | Owner: confirm which version of the shared Claude instructions this project follows, so `**Instructions:** N` can be added to Site-Milestones.md. Answered: the Claude project now has Instructions version 11. | P2 | 2026-12-21 |
 | C11 | Docs | Docs standard 11: Project Brief, Development Guide, this task list, Security, Fallback Guide, Training Guide, Learning Guide and Case Study written. | P2 | 2026-12-21 |
+| C12 | Docs | Security checklist version 3 worked through and recorded in Security.md, with an incident plan. | P2 | 2026-12-22 |
