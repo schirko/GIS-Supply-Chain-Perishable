@@ -164,6 +164,8 @@ These rules live in the Claude project's instructions and memory. If those are l
 
 ## 5. Streamlit app on the VPS (filled in at Milestone 6)
 
+The VPS itself, the Coolify install, the firewall, server backups and the GitHub account are shared by every site and are recovered once, in `B:\Development\Python\IntelliDec-Desk\docs\Shared-Infrastructure-Recovery.md`. This section covers only this project's own part: its app in Coolify, its domain or path, its environment variables and its data. Admin addresses (Coolify's dashboard, any admin path) are never written here; this section will name the password-manager entry that holds them. A proxy login (Basic Auth) in front of the app, if one is used, is a secret too and lives in Coolify's app settings and the password manager. Health checks inside the container use `127.0.0.1`, not `localhost`.
+
 The app does not exist yet. When it is deployed, this section must record everything needed to redeploy it on a fresh Coolify server. Write names only, never secret values.
 
 - [ ] **Source:** repository, branch, and the path of the app file (expected `app.py`).
@@ -209,6 +211,7 @@ At least once per milestone, and before sharing the project with an employer, do
 
 | Date | Change |
 |---|---|
+| 2026-12-24 | Section 5 now links to the shared infrastructure document for the VPS and Coolify, and states the rules for admin addresses, proxy logins and health checks (instructions 15). |
 | 2026-12-21 | The owner's name replaced by "the owner" (Docs standard rule 13). Related documents now exist: Fallback-Guide.md (local rebuild, short version), Security.md, Training-Guide.md. |
 | 2026-12-19 | Project page gains a milestone line, `milestones.html` and `notebooks/index.html`, built from `docs/Site-Milestones.md`. |
 | 2026-11-28 | First version: inventory, full rebuild steps, checksums (`data/CHECKSUMS.txt`, `python -m src.verify_data`), check numbers for notebooks 01 to 06, VPS section reserved for Milestone 6. |

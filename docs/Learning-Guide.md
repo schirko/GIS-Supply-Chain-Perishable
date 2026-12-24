@@ -59,6 +59,8 @@ One line each, with why. This is the one place they live.
 - **Primary Claude does the thinking;** helper agents only when the owner says so.
 - **Update `docs/Site-Milestones.md` whenever a milestone starts or finishes, then rebuild the page.** Why: the page's milestone line and the Desk read it.
 - **Keep the decision log, process notes, README, plan doc, Development Guide and DISASTER_RECOVERY.md up to date in the same change.** Why: the project has to be rebuildable and explainable from its documents.
+- **Until there are automated tests (E28), the build's own checks stand in before each push:** `python -m src.verify_data` prints "All files match.", `python -m src.build_site` reports no SKIPPED notebook and no missing description, and changed notebooks still match DISASTER_RECOVERY.md section 3.5. Why: instructions 15 ask for the full suite before each push, and these are what the project has today.
+- **Anything made as an artifact or a Claude Doc is also saved as a file here, and the file is the master;** the plan doc, for example, is exported to `docs/project_plan.md` (E05). Why: instructions 15; a Claude Doc isn't part of the project folder.
 - **Refer to people by role ("the owner"), never by name, in the documents.** Why: Docs standard rule 13.
 
 ## Other files a new session should know about

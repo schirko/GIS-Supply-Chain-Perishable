@@ -8,10 +8,10 @@ milestone starts or finishes; the history goes in Beginning-End-Development-Guid
 
 ## Current Status
 - **Status:** In Progress
-- **Updated:** 2026-12-22
+- **Updated:** 2026-12-24
 - **Summary:** The analysis is complete through a stocking recommendation (forecast, forecast ranges and stocking rule); the interactive app is next.
 - **Docs standard:** 11 (partial, see E15)
-- **Instructions:** 13
+- **Instructions:** 15
 - **Security checklist:** 3
 
 | # | Milestone | Status | Target date | Done date |
